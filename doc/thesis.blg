@@ -1,0 +1,77 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: thesis.aux
+Reallocating 'name_of_file' (item size: 1) to 8 items.
+The style file: huplain.bst
+Reallocating 'name_of_file' (item size: 1) to 22 items.
+A level-1 auxiliary file: include/titlepage.aux
+Reallocating 'name_of_file' (item size: 1) to 27 items.
+A level-1 auxiliary file: include/declaration_HU.aux
+Reallocating 'name_of_file' (item size: 1) to 21 items.
+A level-1 auxiliary file: content/abstract.aux
+Reallocating 'name_of_file' (item size: 1) to 25 items.
+A level-1 auxiliary file: content/introduction.aux
+Reallocating 'name_of_file' (item size: 1) to 25 items.
+A level-1 auxiliary file: content/zarankiewicz.aux
+Reallocating 'name_of_file' (item size: 1) to 26 items.
+A level-1 auxiliary file: content/kay-algorithm.aux
+Reallocating 'name_of_file' (item size: 1) to 35 items.
+A level-1 auxiliary file: content/implementation-results.aux
+Reallocating 'name_of_file' (item size: 1) to 10 items.
+Reallocating 'name_of_file' (item size: 1) to 23 items.
+A level-1 auxiliary file: content/appendices.aux
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'glb_str_end' (item size: 4) to 20 items.
+Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
+Reallocating 'global_strs' (item size: 1) to 4000000 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Database file #1: bib/mybib.bib
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Warning--empty chapter and pages in sp2014
+You've used 18 entries,
+            4991 wiz_defined-function locations,
+            1234 strings with 13972 characters,
+and the built_in function-call counts, 44097 in all, are:
+= -- 8139
+> -- 252
+< -- 26
++ -- 3060
+- -- 186
+* -- 822
+:= -- 1815
+add.period$ -- 71
+call.type$ -- 18
+change.case$ -- 87
+chr.to.int$ -- 0
+cite$ -- 19
+duplicate$ -- 6721
+empty$ -- 954
+format.name$ -- 66
+if$ -- 9270
+int.to.chr$ -- 0
+int.to.str$ -- 18
+missing$ -- 24
+newline$ -- 195
+num.names$ -- 36
+pop$ -- 1444
+preamble$ -- 1
+purify$ -- 69
+quote$ -- 22
+skip$ -- 341
+stack$ -- 0
+substring$ -- 5028
+swap$ -- 4722
+text.length$ -- 26
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 96
+warning$ -- 1
+while$ -- 246
+width$ -- 20
+write$ -- 302
+(There was 1 warning)

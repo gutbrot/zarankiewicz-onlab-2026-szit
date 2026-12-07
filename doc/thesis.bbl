@@ -1,0 +1,207 @@
+\makeatletter \ifx\bibEarlyBegin\hfuzz
+  \def\bibEarlyBegin{\begingroup\everypar{}\sloppy\hbadness10000
+    \def\Hy@colorlink##1{\begingroup}
+    \def\Hy@endcolorlink{\endgroup}
+    \def\@inpenc@loop##1##2{}
+    \def\thebibliography##1{}
+    \def\endthebibliography{\skip@egroup\aftergroup\bibEarlyEnd}%
+    \def\inputencoding##1{}\c@enumi\z@
+    \def\bibitem{\skip@egroup \let\skip@egroup\egroup
+      \advance\c@enumi\@ne\@ifnextchar[\@lbibitem\@bibitem}%
+    \def\@lbibitem[##1]##2{\bibcite{##2}{##1}%
+      \setbox0\vbox\bgroup}% avoid emitting boxes
+    \def\@bibitem##1{\expandafter\skip@bibcite\expandafter
+      {\the\c@enumi}{##1}\setbox0\vbox\bgroup}% avoid emitting boxes
+    \def\skip@bibcite##1##2{\bibcite{##2}{##1}}%
+    \catcode11=9 % ignored
+    \@tempcnta  1 \loop\catcode\@tempcnta=9
+      \ifnum\@tempcnta<  8 \advance\@tempcnta\@ne\repeat
+    \@tempcnta 14 \loop\catcode\@tempcnta=9
+      \ifnum\@tempcnta< 31 \advance\@tempcnta\@ne\repeat
+    \@tempcnta127 \loop\catcode\@tempcnta=9
+      \ifnum\@tempcnta<255 \advance\@tempcnta\@ne\repeat
+    \let\skip@egroup\relax}
+  \def\bibEarlyEnd{\endgroup \let\bibcite\@gobbletwo
+    \global\let\bibEarlyRead\relax}
+  \bibEarlyBegin
+\else \let\bibEarlyEnd\relax \fi
+
+\begin{thebibliography}{10}
+\frenchspacing
+\makeatletter
+\global\def\bibIE@lowc{%
+  \expandafter\ifx\csname inputencoding\endcsname\relax
+    \def\NeedsTeXFormat##1]{}%
+    \def\ProvidesPackage##1]{}%
+    \def\DeclareOption##1##2{}%
+    \def\ProcessOptions{\@ifstar\@gobble\@empty}%
+    \input inputenc.sty
+    \let\NeedsTeXFormat \@notprerr
+    \let\ProvidesPackage\@notprerr
+    \let\DeclareOption  \@notprerr
+    \let\ProcessOptions \@notprerr
+  \fi
+  \global\let\bibIE@lowc\relax}
+\def\bibIE@lowa#1#2{%
+  \global\def\bibResetInputEncoding{\bibIE@lowb{ascii}}% anti-warning
+  \ifx#1\relax\else
+  \ifx#1\@inpenc@undefined@\@empty
+    \global\def\bibResetInputEncoding{\bibIE@lowb{#2}}%
+    \ifx\bibResetInputEncoding\reserved@a% keep old encoding
+      \global\let\bibResetInputEncoding\@empty \let\reserved@a\@empty \fi
+  \fi\fi}
+\let\bibIE@input\input
+\def\bibIE@ascii{ascii}
+\def\bibIE@lowb#1{%
+  \def\reserved@a{#1}\ifx\reserved@a\bibIE@ascii
+    \gdef\@inpenc@test{\global\let\@inpenc@test\relax}%
+    \edef\@inpenc@undefined{\noexpand\@inpenc@undefined@{ascii}}%
+    \@inpenc@loop\^^A\^^H\@inpenc@loop\^^K\^^K%
+    \@inpenc@loop\^^N\^^_\@inpenc@loop\^^?\^^ff%
+\else\def\input{\global\let\@inpenc@test\relax \bibIE@input}% no {ascii} warn
+  \inputencoding{#1}\fi}%
+\def\bibInputEncoding#1{%
+  \bibIE@lowc
+  \def\reserved@a{\bibIE@lowb{#1}}%
+  % vvv \@inpenc@undefined -> `\@inpenc@undefined@{latin2}' or undefined
+  \expandafter\expandafter\expandafter\bibIE@lowa\csname
+    @inpenc@undefined\endcsname\relax
+  \reserved@a}
+
+\def\leftflushbreak{\ifx\\\@centercr\penalty100 \else
+  \unpenalty\unpenalty{\@tempdima\lastskip\unskip\nobreak
+  \hskip\@tempdima plus1fil}\null\penalty100 \hskip0pt plus-1fil\relax\fi}
+\begingroup\lccode\string`~=\string`\^^M
+  \lowercase{\endgroup\def\verb@eol@error{\obeylines\def~{\bibVerbNoSp}}}
+\begingroup\lccode\string`~=\string`\ \relax
+  \lowercase{\endgroup\def\bibVerbNoSp#1{\ifx#1~\expandafter\bibVerbNoSp
+  \else\expandafter#1\fi}}
+\expandafter\ifx\csname bibUrll\endcsname\relax
+\expandafter\ifx\csname url\endcsname\relax
+     \def\bibUrll#1>{\leavevmode\leftflushbreak #1~\verb>}
+\else\def\bibUrll#1>{\leavevmode\leftflushbreak#1~\begingroup
+       \catcode\string`\%=12 \catcode\string`\#=12 \bibUrlll}
+     \def\bibUrlll#1>{\url{#1}\endgroup}\fi
+\fi
+\def\bibHU@mix#1{\egroup#1}
+\def\bibAnd#1{\nobreak\,\nobreak\hbox{--}\,}
+\def\bibEtAl#1{ \'es m\'asok}
+\def\bibEd#1{ (szerk.)}
+\def\bibNewBlock{\unskip\space}
+\def\bibVolume#1#2{#1 k\"ot.} \let\bibNumVolumes\bibVolume
+\def\bibTechRep#1{Jelent\'{e}s}
+\def\bibInSelf#1{In u\H{o}: }
+\csname bibOverride\endcsname
+
+\bibitem{chm2024}
+Guangzhou Chen\bibAnd 0Daniel Horsley\bibAnd 2Adam Mammoliti:
+\bibNewBlock Zarankiewicz numbers near the triple system threshold.
+\bibNewBlock {\em Journal of Combinatorial Designs}, 32. \'evf. (2024) 9. sz.,
+  556--576.~p.
+
+\bibitem{collins2016}
+Alex~F. Collins\bibAnd 0Alexander W.~N. Riasanovsky\bibAnd 0John~C.
+  Wallace\bibAnd 2Stanisław~P. Radziszowski:
+\bibNewBlock Zarankiewicz numbers and bipartite {R}amsey numbers.
+\bibNewBlock {\em Journal of Algorithms and Computation}, 47. \'evf. (2016),
+  63--78.~p.
+
+\bibitem{dhs2013}
+Gábor Damásdi\bibAnd 0Tamás Héger\bibAnd 2Tamás Szőnyi:
+\bibNewBlock The {Z}arankiewicz problem, cages, and geometries.
+\bibNewBlock {\em Annales Universitatis Scientiarum Budapestinensis de Rolando
+  Eötvös Nominatae, Sectio Mathematica}, 56. \'evf. (2013), 3--37.~p.
+
+\bibitem{ddr2015}
+Janusz Dybizbański\bibAnd 0Tomasz Dzido\bibAnd 2Stanisław Radziszowski:
+\bibNewBlock On some {Z}arankiewicz numbers and bipartite {R}amsey numbers for
+  quadrilateral.
+\bibNewBlock {\em Ars Combinatoria}, 119. \'evf. (2015), 275--287.~p.
+
+\bibitem{fs2013}
+Zoltán Füredi\bibAnd 1Miklós Simonovits:
+\bibNewBlock The history of degenerate (bipartite) extremal graph problems.
+\bibNewBlock In {\em Erdős Centennial}.
+\bibNewBlock 2013, Springer, 169--264.~p.
+
+\bibitem{guy1968}
+Richard~K. Guy:
+\bibNewBlock A problem of {Z}arankiewicz.
+\bibNewBlock In {\em Theory of Graphs}.
+\bibNewBlock Budapest, 1968, Akadémiai Kiadó, 119--150.~p.
+
+\bibitem{guy1969}
+Richard~K. Guy:
+\bibNewBlock A many-facetted problem of {Z}arankiewicz.
+\bibNewBlock In {\em The Many Facets of Graph Theory}.
+\bibNewBlock Lecture Notes in Mathematics sorozat, \bibVolume {110.}.
+\bibNewBlock 1969, Springer, 129--148.~p.
+
+\bibitem{kay2016}
+Andrew Kay:
+\bibNewBlock Efficient algorithms for the {Z}arankiewicz problem.
+\bibNewBlock School of Computing and Digital Technology, Birmingham City
+  University, 2016.
+
+\bibitem{kst1954}
+Tamás Kővári\bibAnd 0Vera~T. Sós\bibAnd 2Pál Turán:
+\bibNewBlock On a problem of {K}. {Z}arankiewicz.
+\bibNewBlock {\em Colloquium Mathematicum}, 3. \'evf. (1954), 50--57.~p.
+
+\bibitem{ortools}
+Laurent Perron\bibAnd 1Vincent Furnon:
+\bibNewBlock {OR-Tools} {CP-SAT} solver.
+\bibNewBlock Google Research.
+\bibNewBlock
+\bibUrll{URL} >https://developers.google.com/optimization>.
+
+\bibitem{reiman1958}
+István Reiman:
+\bibNewBlock Über ein {P}roblem von {K}. {Z}arankiewicz.
+\bibNewBlock {\em Acta Mathematica Academiae Scientiarum Hungaricae}, 9. \'evf.
+  (1958) 3--4. sz., 269--273.~p.
+
+\bibitem{roman1975}
+Steven Roman:
+\bibNewBlock A problem of {Z}arankiewicz.
+\bibNewBlock {\em Journal of Combinatorial Theory, Series A}, 18. \'evf. (1975)
+  2. sz., 187--198.~p.
+
+\bibitem{sp2012}
+Bernd Steinbach\bibAnd 1Christian Posthoff:
+\bibNewBlock Search space restriction for maximal rectangle-free grids.
+\bibNewBlock In {\em 10th International Workshop on Boolean Problems}
+  (kon\-fe\-ren\-cia\-anyag).
+\bibNewBlock 2012.
+
+\bibitem{sp2014}
+Bernd Steinbach\bibAnd 1Christian Posthoff:
+\bibNewBlock The slot principle.
+\bibNewBlock In {\em Recent Progress in the Boolean Domain}.
+\bibNewBlock 2014, Cambridge Scholars Publishing.
+
+\bibitem{turan1941}
+Pál Turán:
+\bibNewBlock Egy gráfelméleti szélsőértékfeladatról.
+\bibNewBlock {\em Matematikai és Fizikai Lapok}, 48. \'evf. (1941),
+  436--452.~p.
+
+\bibitem{werner2012}
+Matthias Werner:
+\bibNewBlock An algorithmic approach for the {Z}arankiewicz problem.
+\bibNewBlock In {\em 10th International Workshop on Boolean Problems}
+  (kon\-fe\-ren\-cia\-anyag).
+\bibNewBlock 2012.
+
+\bibitem{zarankiewicz1951}
+Kazimierz Zarankiewicz:
+\bibNewBlock Problem {P} 101.
+\bibNewBlock {\em Colloquium Mathematicum}, 2. \'evf. (1951), 301.~p.
+
+\bibitem{culik1956}
+Karel Čulík:
+\bibNewBlock Teilweise {L}ösung eines verallgemeinerten {P}roblems von {K}.
+  {Z}arankiewicz.
+\bibNewBlock {\em Annales Polonici Mathematici}, 3. \'evf. (1956), 165--168.~p.
+
+\end{thebibliography}
