@@ -19,6 +19,4 @@ doc/figures/
 doc/include/
 doc/lua/
 doc/abrak/
-
-
-*.aux
+/Makefile
